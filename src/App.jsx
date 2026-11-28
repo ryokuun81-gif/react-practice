@@ -1,42 +1,27 @@
-import { useState } from "react";
-
-function Greeting({ name }) {
-  return <p>こんにちは、{name}さん！</p>;
-}
+import { useEffect, useState } from "react";
+import { supabase } from "./supabaseClient";
+import LoginPage from "./LoginPage";
+import HomePage from "./HomePage";
+// これまでの練習コードは Practice.jsx にあります。
+// 表示したいときは import Practice from "./Practice"; を追加して <Practice /> を返してください。
 
 function App() {
-  const [count, setCount] = useState(0);
-  const [name, setName] = useState("");
-  
-  return (
+  const [session, setSession] = useState(null);
 
-    <div>
-      <Greeting name="たろう" />
-      <Greeting name="はなこ" />
+  useEffect(() => {
+    if (!supabase) return;
 
-      <p>クリック回数：{count}</p>
-      <button onClick={() => setCount(count + 1)}>
-        1増やす
-      </button>
+    // 起動時：前回のログイン状態を読み込む
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
 
-      <label>
-        名前:
-        <input
-          value={name} 
-          onChange={(e) => setName(e.target.value)} 
-        />
-      </label>
-      
-      <p>
-        {name === "" ? (
-          <p>名前を入力してください</p>
-          ) : (
-            <Greeting name={name} />
-          )}
-      </p>
+    // ログイン・ログアウトのたびに呼ばれる
+    const { data } = supabase.auth.onAuthStateChange((_event, newSession) => {
+      setSession(newSession);
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
 
-    </div>
-  );
+  return session ? <HomePage session={session} /> : <LoginPage />;
 }
 
 export default App;
