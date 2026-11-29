@@ -2,6 +2,12 @@
 
 React と Git の練習用リポジトリです。持ち主は初学者なので、説明は日本語で、手順は1つずつ、専門用語には短い説明を添えてください。
 
+## ほかのリポジトリ
+
+練習から作ったアプリは、アプリごとに別のリポジトリにしています。
+
+- 定期テストの記録アプリ：`..\exam-records`（GitHub: ryokuun81-gif/exam-records、Private）
+
 ## 最初に読むもの
 
 - 進捗と次にやること: [docs/progress.md](docs/progress.md)

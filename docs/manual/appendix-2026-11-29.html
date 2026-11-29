@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Git・GitHub 操作マニュアル 追補 2026-11-29</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "BIZ UDPGothic", "Yu Gothic", sans-serif; color: #1f2937; font-size: 10.5pt; line-height: 1.68; }
+  .page { width: 210mm; height: 297mm; position: relative; padding: 15mm 20mm 22mm; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .page::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3.5mm; background: #0f766e; }
+  .running { display: flex; justify-content: space-between; font-family: Consolas, "BIZ UDGothic", monospace; font-size: 9pt; color: #0f766e; letter-spacing: 0.04em; margin-bottom: 9mm; }
+  .running .date { color: #374151; font-family: "BIZ UDPGothic", sans-serif; letter-spacing: 0; }
+  .eyebrow { color: #0f766e; font-weight: 700; font-size: 10.5pt; margin: 0 0 2mm; }
+  h1 { font-size: 23pt; line-height: 1.3; margin: 0 0 4mm; font-weight: 700; color: #1f2937; }
+  .lead { margin: 0 0 6mm; }
+  h2 { font-size: 12.5pt; margin: 5mm 0 2mm; padding-left: 3mm; border-left: 1.2mm solid #0f766e; line-height: 1.35; }
+  p { margin: 0 0 2.5mm; }
+  pre { margin: 0 0 2.5mm; padding: 2.5mm 5mm; background: #f1f5f7; border: 0.3mm solid #d7e2e7; border-radius: 2.5mm; font-family: Consolas, "BIZ UDGothic", monospace; font-size: 9.3pt; line-height: 1.6; white-space: pre-wrap; }
+  code { font-family: Consolas, "BIZ UDGothic", monospace; font-size: 9.5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 3mm; }
+  td { padding: 1.1mm 4mm; border-bottom: 0.3mm solid #d7e2e7; vertical-align: top; }
+  td:first-child { width: 33%; color: #0f766e; font-family: Consolas, "BIZ UDGothic", monospace; font-size: 9.3pt; white-space: nowrap; }
+  .note { background: #e8f3f1; border-radius: 2.5mm; padding: 3.5mm 5mm; margin: 3mm 0; }
+  .note b { display: block; color: #0f766e; margin-bottom: 1mm; }
+  .footer { position: absolute; left: 20mm; right: 20mm; bottom: 11mm; display: flex; justify-content: space-between; border-top: 0.3mm solid #d7e2e7; padding-top: 3mm; font-size: 9pt; color: #4b5563; }
+  .footer .num { color: #0f766e; }
+</style>
+</head>
+<body>
+
+<!-- 追補 1 / 3 -->
+<section class="page">
+  <div class="running"><span>REACT PRACTICE &nbsp;/&nbsp; WINDOWS POWERSHELL</span><span class="date">2026年11月29日</span></div>
+  <p class="eyebrow">追補 &nbsp;/&nbsp; リポジトリを分ける</p>
+  <h1>アプリごとにリポジトリを分ける</h1>
+  <p class="lead">練習から作った成績アプリを、react-practice から独立させて exam-records という別のリポジトリにしました。履歴は新しいリポジトリの最初のコミットから始まります。</p>
+
+  <h2>1. フォルダの並び</h2>
+  <pre>C:\Users\rkato\Desktop\project\
+  react-practice\   練習用（Public）
+  exam-records\     成績アプリ（Private）
+  （次のアプリ）\    同じように横に並べる</pre>
+  <p>1つのフォルダが1つのリポジトリです。入れ子にはしません。</p>
+
+  <h2>2. 新しいリポジトリを作って GitHub に送る</h2>
+  <pre>Set-Location 'C:\Users\rkato\Desktop\project\exam-records'
+git init -b main
+git add -A
+git commit -m "最初のコミット"
+gh repo create exam-records --private --source . --remote origin --push</pre>
+  <p><code>gh</code>（GitHub CLI）は GitHub をコマンドで操作する道具で、リポジトリの作成・接続・push を1行で行えます。そのあと GitHub Desktop の File → Add local repository で登録します。</p>
+  <table>
+    <tr><td>git init -b main</td><td>このフォルダを新しいリポジトリにする</td></tr>
+    <tr><td>--private</td><td>自分だけが見られるリポジトリにする</td></tr>
+    <tr><td>--source . --push</td><td>今いるフォルダを origin として登録し、すぐに push</td></tr>
+  </table>
+
+  <h2>3. Public と Private</h2>
+  <table>
+    <tr><td>Public</td><td>誰でも見られる。react-practice はこちら</td></tr>
+    <tr><td>Private</td><td>自分と招待した人だけ。exam-records はこちら</td></tr>
+  </table>
+  <div class="note"><b>Private でも実データは入れない</b>公開設定の間違いや招待で見られる可能性があるので、成績などの実データは <code>supabase/private/</code> に置き、<code>.gitignore</code> で除外しています。<code>git check-ignore -v ファイル名</code> で除外されているか確認できます。</div>
+
+  <div class="footer"><span>Git・GitHub 操作マニュアル</span><span class="num">追補 2026-11-29 &nbsp;1 / 3</span></div>
+</section>
+
+<!-- 追補 2 / 3 -->
+<section class="page">
+  <div class="running"><span>REACT PRACTICE &nbsp;/&nbsp; WINDOWS POWERSHELL</span><span class="date">2026年11月29日</span></div>
+  <p class="eyebrow">追補 &nbsp;/&nbsp; Supabase のデータベース</p>
+  <h1>本人だけが見られるテーブル</h1>
+  <p class="lead">成績アプリのデータを Supabase のデータベースに保存しました。SQL はファイルにして Git で管理し、Supabase の SQL Editor に貼って実行します。</p>
+
+  <h2>1. テーブルの分け方</h2>
+  <table>
+    <tr><td>exams</td><td>1回のテストで1行（年度・前期/後期・中間/期末）</td></tr>
+    <tr><td>exam_scores</td><td>1科目で1行（科目・得点・平均点）</td></tr>
+    <tr><td>exam_distributions</td><td>得点分布（科目・区切り・人数）</td></tr>
+  </table>
+  <p>科目を列ではなく行にしたので、科目が増えてもテーブルを変えずに済みます。テーブルを変えるときは <code>03-…sql</code> のように番号付きのファイルを足します。</p>
+
+  <h2>2. RLS で本人の行だけ見せる</h2>
+  <p>RLS（Row Level Security、行ごとの見られる範囲の設定）をオンにして、ログインした人の <code>user_id</code> と同じ行だけ読み書きできるようにします。</p>
+  <pre>alter table exams enable row level security;
+create policy "自分のテストを見る" on exams
+  for select to authenticated using (user_id = auth.uid());</pre>
+  <p><code>auth.uid()</code> は、今ログインしている人の ID です。ブラウザに Publishable key があっても、RLS があるので他の人のデータは読めません。新しいテーブルには必ず RLS を付けます。</p>
+
+  <h2>3. パスワードを忘れたとき</h2>
+  <p>パスワードはハッシュ（元に戻せない形）で保存されるので、Supabase のダッシュボードでも見られません。忘れたら再設定します。</p>
+  <table>
+    <tr><td>1. ログイン画面</td><td>「パスワードを忘れた場合」からメールを送る</td></tr>
+    <tr><td>2. メールのリンク</td><td>アプリに戻り、新しいパスワードの画面が出る</td></tr>
+    <tr><td>3. 新しいパスワード</td><td>8文字以上で入力して保存する</td></tr>
+  </table>
+  <div class="note"><b>メールのリンクは 5173 番に戻る</b>react-practice と同時に npm run dev すると、あとから起動した方が 5174 番になります。再設定を試すときは、そのアプリだけを起動します。</div>
+
+  <div class="footer"><span>Git・GitHub 操作マニュアル</span><span class="num">追補 2026-11-29 &nbsp;2 / 3</span></div>
+</section>
+
+<!-- 追補 3 / 3 -->
+<section class="page">
+  <div class="running"><span>REACT PRACTICE &nbsp;/&nbsp; WINDOWS POWERSHELL</span><span class="date">2026年11月29日</span></div>
+  <p class="eyebrow">追補 &nbsp;/&nbsp; Supabase の無料プラン</p>
+  <h1>一時停止・バックアップ・復元</h1>
+  <p class="lead">Free プランでプロジェクトを止めたり、作り直したりするときの考え方です。上限や期間は変わることがあるので、Supabase の Pricing で確認します。</p>
+
+  <h2>1. 無料プランのしくみ</h2>
+  <table>
+    <tr><td>アクティブな数</td><td>同時に動かせるのは2つまで。一時停止中は数えない</td></tr>
+    <tr><td>自動の一時停止</td><td>1週間ほど使わないと止まる。Restore で再開する</td></tr>
+    <tr><td>長く止めたまま</td><td>目安は90日ほどで、ダッシュボードから再開できなくなる</td></tr>
+  </table>
+
+  <h2>2. 再開と作り直しの違い</h2>
+  <table>
+    <tr><td>一時停止 → Restore</td><td>同じプロジェクト。URL・キー・データはそのまま</td></tr>
+    <tr><td>削除 → 新しく作る</td><td>URL とキーが新しくなる。.env.local を書き直す</td></tr>
+  </table>
+
+  <h2>3. 作り直したプロジェクトに復元する</h2>
+  <table>
+    <tr><td>1. プロジェクト作成</td><td>新しい URL と Publishable key を .env.local に書く</td></tr>
+    <tr><td>2. テーブル作成</td><td>schema.sql → 02-distributions.sql を実行</td></tr>
+    <tr><td>3. 認証の設定</td><td>Confirm email をオン、Site URL を localhost:5173 に</td></tr>
+    <tr><td>4. 新規登録</td><td>アプリから登録し、確認メールのリンクを開く</td></tr>
+    <tr><td>5. データを入れる</td><td>private の exam-data.sql → distribution-data.sql</td></tr>
+  </table>
+  <p>ユーザーは引き継がれないので、先に新規登録してからデータを入れます。</p>
+
+  <h2>4. どこに何を残すか</h2>
+  <table>
+    <tr><td>GitHub</td><td>コード、テーブルの形（SQL）、設定の手順（CLAUDE.md）</td></tr>
+    <tr><td>supabase/private/</td><td>実データの SQL。Git の外（USB やクラウド）にもコピー</td></tr>
+    <tr><td>.env.local</td><td>残さなくてよい。ダッシュボードでいつでも確認できる</td></tr>
+  </table>
+  <div class="note"><b>データを変えたら、バックアップも更新</b>画面や Table Editor で点数を直すと、手元の SQL ファイルは古いままです。そのときは SQL ファイルを直すか、データベースの中身をまるごと書き出したファイル（ダンプ）を取り直します。</div>
+
+  <div class="footer"><span>Git・GitHub 操作マニュアル</span><span class="num">追補 2026-11-29 &nbsp;3 / 3</span></div>
+</section>
+
+</body>
+</html>
